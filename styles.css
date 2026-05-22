@@ -5,18 +5,18 @@
 }
 
 :root {
-  --bg: #F7F7F9;
-  --surface: #FFFFFF;
-  --border: #E8E8ED;
-  --border-focus: #D0D0D8;
-  --text: #1C1C1E;
+  --bg: #131316;
+  --surface: #1C1C21;
+  --border: #2C2C35;
+  --border-focus: #3C3C48;
+  --text: #E8E8ED;
   --text-secondary: #8A8A93;
-  --text-muted: #B0B0B8;
+  --text-muted: #555563;
   --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'SF Mono', 'SFMono-Regular', 'JetBrains Mono', monospace;
   --radius: 10px;
   --radius-sm: 6px;
-  --shadow: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow: 0 1px 3px rgba(0,0,0,0.2);
   --transition: 180ms ease;
 
   --c-sleep: #8B7EF6;
@@ -30,25 +30,25 @@
   --c-email: #7EA8E8;
   --c-messages: #B48AD9;
 
-  --g-sleep: rgba(139, 126, 246, 0.08);
-  --g-habits: rgba(124, 207, 140, 0.08);
-  --g-water: rgba(107, 197, 208, 0.08);
-  --g-tasks: rgba(232, 184, 75, 0.08);
-  --g-mood: rgba(232, 139, 159, 0.08);
-  --g-focus: rgba(180, 138, 217, 0.08);
-  --g-health: rgba(124, 207, 140, 0.08);
-  --g-work: rgba(232, 168, 75, 0.08);
+  --g-sleep: rgba(139, 126, 246, 0.12);
+  --g-habits: rgba(124, 207, 140, 0.12);
+  --g-water: rgba(107, 197, 208, 0.12);
+  --g-tasks: rgba(232, 184, 75, 0.12);
+  --g-mood: rgba(232, 139, 159, 0.12);
+  --g-focus: rgba(180, 138, 217, 0.12);
+  --g-health: rgba(124, 207, 140, 0.12);
+  --g-work: rgba(232, 168, 75, 0.12);
 }
 
-[data-theme="dark"] {
-  --bg: #131316;
-  --surface: #1C1C21;
-  --border: #2C2C35;
-  --border-focus: #3C3C48;
-  --text: #E8E8ED;
+[data-theme="light"] {
+  --bg: #F7F7F9;
+  --surface: #FFFFFF;
+  --border: #E8E8ED;
+  --border-focus: #D0D0D8;
+  --text: #1C1C1E;
   --text-secondary: #8A8A93;
-  --text-muted: #555563;
-  --shadow: 0 1px 3px rgba(0,0,0,0.2);
+  --text-muted: #B0B0B8;
+  --shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -606,7 +606,7 @@ body {
 }
 
 .task-item:hover {
-  background: rgba(0,0,0,0.02);
+  background: rgba(255,255,255,0.04);
 }
 
 .task-check {
@@ -727,7 +727,7 @@ body {
   justify-content: center;
   font-size: 8px;
   font-family: var(--font-mono);
-  background: rgba(0,0,0,0.03);
+  background: rgba(255,255,255,0.04);
   color: var(--text-muted);
   transition: all var(--transition);
 }
