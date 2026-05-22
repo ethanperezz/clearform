@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clearform</title>
+  <meta name="description" content="Personal dashboard for the things that matter">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <div class="header-left">
+          <h1 class="greeting" id="greeting">Good morning</h1>
+          <p class="date" id="dateDisplay">Wednesday, May 22</p>
+        </div>
+        <div class="header-right">
+          <div class="clock" id="liveClock" aria-label="Current time">00:00</div>
+          <div class="quick-stats">
+            <div class="qs-item">
+              <span class="qs-value" id="qsWater">0</span>
+              <span class="qs-label">glasses</span>
+            </div>
+            <div class="qs-item">
+              <span class="qs-value" id="qsFocus">0</span>
+              <span class="qs-label">focus min</span>
+            </div>
+            <div class="qs-item">
+              <span class="qs-value" id="qsTasks">0</span>
+              <span class="qs-label">done</span>
+            </div>
+            <div class="qs-item">
+              <span class="qs-value" id="qsStreak">0</span>
+              <span class="qs-label">streak</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Sleep -->
+      <section class="card" data-widget="sleep" aria-label="Sleep tracker">
+        <div class="card-head">
+          <h2>Sleep</h2>
+          <span class="badge" id="sleepBadge">-- hrs</span>
+        </div>
+        <div class="card-body">
+          <div class="sleep-row">
+            <span class="label">Hours</span>
+            <span class="value accent" id="sleepDisplay">7.0</span>
+          </div>
+          <input type="range" id="sleepSlider" class="slider" min="0" max="12" step="0.5" value="7" aria-label="Hours slept">
+          <div class="sleep-row">
+            <span class="label">Quality</span>
+            <div class="stars" id="starGroup" role="radiogroup" aria-label="Sleep quality">
+              <button class="star" data-val="1" aria-label="1 star"></button>
+              <button class="star" data-val="2" aria-label="2 stars"></button>
+              <button class="star" data-val="3" aria-label="3 stars"></button>
+              <button class="star" data-val="4" aria-label="4 stars"></button>
+              <button class="star" data-val="5" aria-label="5 stars"></button>
+            </div>
+          </div>
+          <button class="btn" id="sleepSave">Log sleep</button>
+          <div class="chart" id="sleepChart">
+            <div class="bar" style="--h: 40%"><span>M</span></div>
+            <div class="bar" style="--h: 60%"><span>T</span></div>
+            <div class="bar" style="--h: 55%"><span>W</span></div>
+            <div class="bar" style="--h: 75%"><span>T</span></div>
+            <div class="bar" style="--h: 50%"><span>F</span></div>
+            <div class="bar" style="--h: 65%"><span>S</span></div>
+            <div class="bar" style="--h: 70%"><span>S</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Habits -->
+      <section class="card" data-widget="habits" aria-label="Habit tracker">
+        <div class="card-head">
+          <h2>Habits</h2>
+          <span class="badge" id="habitsBadge">0/5</span>
+        </div>
+        <div class="card-body">
+          <ul class="habit-list" id="habitList">
+            <li class="habit-item" data-idx="0">
+              <button class="habit-check" aria-label="Toggle meditate"></button>
+              <span class="habit-name">Meditate</span>
+              <span class="streak" id="streak-0">0</span>
+            </li>
+            <li class="habit-item" data-idx="1">
+              <button class="habit-check" aria-label="Toggle exercise"></button>
+              <span class="habit-name">Exercise</span>
+              <span class="streak" id="streak-1">0</span>
+            </li>
+            <li class="habit-item" data-idx="2">
+              <button class="habit-check" aria-label="Toggle read"></button>
+              <span class="habit-name">Read</span>
+              <span class="streak" id="streak-2">0</span>
+            </li>
+            <li class="habit-item" data-idx="3">
+              <button class="habit-check" aria-label="Toggle no sugar"></button>
+              <span class="habit-name">No sugar</span>
+              <span class="streak" id="streak-3">0</span>
+            </li>
+            <li class="habit-item" data-idx="4">
+              <button class="habit-check" aria-label="Toggle write"></button>
+              <span class="habit-name">Write</span>
+              <span class="streak" id="streak-4">0</span>
+            </li>
+          </ul>
+          <form class="add-form" id="habitForm">
+            <input type="text" id="habitInput" placeholder="New habit" aria-label="Habit name" autocomplete="off">
+            <button type="submit" aria-label="Add habit" class="btn-icon">+</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Water -->
+      <section class="card" data-widget="water" aria-label="Water intake">
+        <div class="card-head">
+          <h2>Water</h2>
+          <span class="badge" id="waterBadge">0</span>
+        </div>
+        <div class="card-body">
+          <div class="water-main">
+            <span class="water-count" id="waterCount">0</span>
+            <span class="water-unit">glasses</span>
+          </div>
+          <div class="water-track" id="waterCircles">
+            <span class="drop"></span>
+            <span class="drop"></span>
+            <span class="drop"></span>
+            <span class="drop"></span>
+            <span class="drop"></span>
+            <span class="drop"></span>
+            <span class="drop"></span>
+            <span class="drop"></span>
+          </div>
+          <div class="water-actions">
+            <button class="btn" id="waterAdd">+ Add</button>
+            <button class="btn btn-ghost" id="waterReset">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tasks -->
+      <section class="card" data-widget="tasks" aria-label="Today's tasks">
+        <div class="card-head">
+          <h2>Tasks</h2>
+          <span class="badge" id="tasksBadge">0</span>
+        </div>
+        <div class="card-body">
+          <form class="add-form" id="taskForm">
+            <input type="text" id="taskInput" placeholder="Add a task" aria-label="Task description" autocomplete="off">
+            <button type="submit" aria-label="Add task" class="btn-icon">+</button>
+          </form>
+          <ul class="task-list" id="taskList">
+            <li class="empty-state">No tasks yet</li>
+          </ul>
+          <div class="task-footer">
+            <span class="meta" id="taskStatus">0 left</span>
+            <button class="btn-ghost-sm" id="clearTasks">Clear done</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mood -->
+      <section class="card" data-widget="mood" aria-label="Mood tracker">
+        <div class="card-head">
+          <h2>Mood</h2>
+          <span class="badge" id="moodBadge">--</span>
+        </div>
+        <div class="card-body">
+          <div class="mood-picker" id="moodPicker" role="radiogroup" aria-label="Mood selector">
+            <button class="mood-btn" data-val="1" aria-label="Terrible">&#128544;</button>
+            <button class="mood-btn" data-val="2" aria-label="Bad">&#128542;</button>
+            <button class="mood-btn" data-val="3" aria-label="Okay">&#128528;</button>
+            <button class="mood-btn" data-val="4" aria-label="Good">&#128522;</button>
+            <button class="mood-btn" data-val="5" aria-label="Great">&#128513;</button>
+          </div>
+          <div class="week-row" id="moodDots">
+            <span class="dot" data-day="0" title="Mon">--</span>
+            <span class="dot" data-day="1" title="Tue">--</span>
+            <span class="dot" data-day="2" title="Wed">--</span>
+            <span class="dot" data-day="3" title="Thu">--</span>
+            <span class="dot" data-day="4" title="Fri">--</span>
+            <span class="dot" data-day="5" title="Sat">--</span>
+            <span class="dot" data-day="6" title="Sun">--</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Focus -->
+      <section class="card" data-widget="focus" aria-label="Focus timer">
+        <div class="card-head">
+          <h2>Focus</h2>
+          <span class="badge" id="focusBadge">0m</span>
+        </div>
+        <div class="card-body">
+          <div class="timer" id="timerDisplay">
+            <span id="timerMinutes">25</span><span class="timer-sep">:</span><span id="timerSeconds">00</span>
+          </div>
+          <div class="timer-phase" id="timerPhase">Focus</div>
+          <div class="timer-actions">
+            <button class="btn" id="timerStart" aria-label="Start timer">Start</button>
+            <button class="btn btn-ghost" id="timerPause" aria-label="Pause timer" disabled>Pause</button>
+            <button class="btn btn-ghost" id="timerReset" aria-label="Reset timer" disabled>Reset</button>
+          </div>
+          <div class="timer-meta">
+            <span id="focusSessions">0 sessions</span>
+            <span id="focusMinutes">0 min</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Health -->
+      <section class="card" data-widget="health" aria-label="Health log">
+        <div class="card-head">
+          <h2>Health</h2>
+          <span class="badge" id="healthBadge">--</span>
+        </div>
+        <div class="card-body">
+          <div class="field-row">
+            <div class="field">
+              <label for="exerciseInput">Exercise</label>
+              <input type="number" id="exerciseInput" min="0" max="480" value="0" aria-label="Minutes exercised">
+            </div>
+            <div class="field">
+              <label for="stepsInput">Steps</label>
+              <input type="number" id="stepsInput" min="0" max="99999" value="0" aria-label="Step count">
+            </div>
+          </div>
+          <textarea id="healthNote" rows="2" placeholder="Note" aria-label="Health note"></textarea>
+          <button class="btn" id="healthSave">Save</button>
+        </div>
+      </section>
+
+      <!-- Work -->
+      <section class="card" data-widget="work" aria-label="Work log" style="--accent: var(--c-work)">
+        <div class="card-head">
+          <h2>Work</h2>
+          <span class="badge" id="workBadge">--</span>
+        </div>
+        <div class="card-body">
+          <textarea id="workInput" rows="2" placeholder="What did you work on?" aria-label="Work description"></textarea>
+          <div class="field-row">
+            <div class="field">
+              <label for="workHours">Hours</label>
+              <input type="number" id="workHours" min="0" max="24" step="0.5" value="0" aria-label="Hours worked">
+            </div>
+            <button class="btn" id="workSave">Log</button>
+          </div>
+          <div class="work-entries" id="workEntries">
+            <span class="meta">Today</span>
+            <div id="workList"><p class="empty-state">No entries</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Email -->
+      <section class="card card-sm" data-widget="email" aria-label="Email summary" style="--accent: var(--c-email)">
+        <div class="card-head">
+          <h2>Email</h2>
+          <span class="badge badge-warn" id="emailBadge">0</span>
+        </div>
+        <div class="card-body">
+          <div class="stat-large">
+            <span class="stat-num" id="emailUnread">0</span>
+            <span class="stat-lbl">unread</span>
+          </div>
+          <p class="hint">Connect your inbox</p>
+          <button class="btn btn-ghost" id="emailRefresh">Refresh</button>
+        </div>
+      </section>
+
+      <!-- Messages -->
+      <section class="card card-sm" data-widget="messages" aria-label="Messages summary" style="--accent: var(--c-messages)">
+        <div class="card-head">
+          <h2>Messages</h2>
+          <span class="badge badge-warn" id="messagesBadge">0</span>
+        </div>
+        <div class="card-body">
+          <div class="stat-large">
+            <span class="stat-num" id="messagesUnread">0</span>
+            <span class="stat-lbl">unread</span>
+          </div>
+          <p class="hint">Connect your messaging app</p>
+          <button class="btn btn-ghost" id="messagesRefresh">Refresh</button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>Clearform &mdash; a personal dashboard</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
