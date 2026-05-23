@@ -329,8 +329,8 @@
         const dot = dots[i];
         if (m) {
           dot.setAttribute('data-mood', m.value);
-          const em = ['', '\uD83D\uDE28', '\uD83D\uDE1E', '\uD83D\uDE10', '\uD83D\uDE0A', '\uD83D\uDE01'];
-          dot.innerHTML = em[m.value] || '--';
+          const em = ['', 'Awf', 'Bad', 'Ok', 'Good', 'Great'];
+          dot.textContent = em[m.value] || '--';
         } else {
           dot.removeAttribute('data-mood');
           dot.textContent = '--';

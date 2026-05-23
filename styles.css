@@ -5,49 +5,51 @@
 }
 
 :root {
-  --bg: #131316;
-  --surface: #1C1C21;
-  --border: #2C2C35;
-  --border-focus: #3C3C48;
-  --text: #E8E8ED;
-  --text-secondary: #8A8A93;
-  --text-muted: #555563;
-  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'SF Mono', 'SFMono-Regular', 'JetBrains Mono', monospace;
+  --bg: #020617;
+  --surface: #0F172A;
+  --surface-hover: #1E293B;
+  --border: #1E293B;
+  --border-focus: #334155;
+  --text: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --font: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Fira Code', 'SF Mono', monospace;
   --radius: 10px;
   --radius-sm: 6px;
-  --shadow: 0 1px 3px rgba(0,0,0,0.2);
+  --shadow: 0 1px 3px rgba(0,0,0,0.3);
   --transition: 180ms ease;
 
-  --c-sleep: #8B7EF6;
-  --c-habits: #7CCF8C;
-  --c-water: #6BC5D0;
-  --c-tasks: #E8B84B;
-  --c-mood: #E88B9F;
-  --c-focus: #B48AD9;
-  --c-health: #7CCF8C;
-  --c-work: #E8A84B;
-  --c-email: #7EA8E8;
-  --c-messages: #B48AD9;
+  --c-sleep: #818CF8;
+  --c-habits: #4ADE80;
+  --c-water: #22D3EE;
+  --c-tasks: #FBBF24;
+  --c-mood: #F472B6;
+  --c-focus: #A78BFA;
+  --c-health: #34D399;
+  --c-work: #FB923C;
+  --c-email: #60A5FA;
+  --c-messages: #A78BFA;
 
-  --g-sleep: rgba(139, 126, 246, 0.12);
-  --g-habits: rgba(124, 207, 140, 0.12);
-  --g-water: rgba(107, 197, 208, 0.12);
-  --g-tasks: rgba(232, 184, 75, 0.12);
-  --g-mood: rgba(232, 139, 159, 0.12);
-  --g-focus: rgba(180, 138, 217, 0.12);
-  --g-health: rgba(124, 207, 140, 0.12);
-  --g-work: rgba(232, 168, 75, 0.12);
+  --g-sleep: rgba(129, 140, 248, 0.1);
+  --g-habits: rgba(74, 222, 128, 0.1);
+  --g-water: rgba(34, 211, 238, 0.1);
+  --g-tasks: rgba(251, 191, 36, 0.1);
+  --g-mood: rgba(244, 114, 182, 0.1);
+  --g-focus: rgba(167, 139, 250, 0.1);
+  --g-health: rgba(52, 211, 153, 0.1);
+  --g-work: rgba(251, 146, 60, 0.1);
 }
 
 [data-theme="light"] {
-  --bg: #F7F7F9;
+  --bg: #F8FAFC;
   --surface: #FFFFFF;
-  --border: #E8E8ED;
-  --border-focus: #D0D0D8;
-  --text: #1C1C1E;
-  --text-secondary: #8A8A93;
-  --text-muted: #B0B0B8;
+  --surface-hover: #F1F5F9;
+  --border: #E2E8F0;
+  --border-focus: #CBD5E1;
+  --text: #0F172A;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
   --shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 
@@ -171,6 +173,7 @@ body {
   flex-direction: column;
   gap: 16px;
   transition: border-color var(--transition), box-shadow var(--transition);
+  cursor: default;
 }
 
 .card:hover {
@@ -208,8 +211,8 @@ body {
 }
 
 .badge-warn {
-  color: #E55;
-  background: rgba(238, 85, 85, 0.08);
+  color: #F87171;
+  background: rgba(248, 113, 113, 0.1);
 }
 
 .card-body {
@@ -488,7 +491,7 @@ body {
 }
 
 .streak::before {
-  content: '\2191\00a0';
+  content: '';
 }
 
 /* Add form */
@@ -689,14 +692,18 @@ body {
 }
 
 .mood-btn {
-  width: 44px;
-  height: 44px;
+  min-width: 56px;
+  height: 40px;
+  padding: 0 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: transparent;
   cursor: pointer;
   transition: all var(--transition);
-  font-size: 22px;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: var(--font);
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -710,6 +717,7 @@ body {
 .mood-btn.active {
   border-color: var(--c-mood);
   background: var(--g-mood);
+  color: var(--c-mood);
 }
 
 .week-row {
@@ -776,10 +784,12 @@ body {
   align-self: auto;
 }
 
-.timer-actions .btn:disabled {
-  opacity: 0.3;
+.timer-actions .btn:disabled,
+.btn:disabled {
+  opacity: 0.25;
   cursor: not-allowed;
   transform: none;
+  pointer-events: none;
 }
 
 .timer-meta {

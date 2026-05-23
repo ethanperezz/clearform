@@ -6,7 +6,7 @@
   <title>Clearform</title>
   <meta name="description" content="Personal dashboard for the things that matter">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -175,11 +175,11 @@
         </div>
         <div class="card-body">
           <div class="mood-picker" id="moodPicker" role="radiogroup" aria-label="Mood selector">
-            <button class="mood-btn" data-val="1" aria-label="Terrible">&#128544;</button>
-            <button class="mood-btn" data-val="2" aria-label="Bad">&#128542;</button>
-            <button class="mood-btn" data-val="3" aria-label="Okay">&#128528;</button>
-            <button class="mood-btn" data-val="4" aria-label="Good">&#128522;</button>
-            <button class="mood-btn" data-val="5" aria-label="Great">&#128513;</button>
+            <button class="mood-btn" data-val="1" aria-label="Terrible">Awful</button>
+            <button class="mood-btn" data-val="2" aria-label="Bad">Bad</button>
+            <button class="mood-btn" data-val="3" aria-label="Okay">Okay</button>
+            <button class="mood-btn" data-val="4" aria-label="Good">Good</button>
+            <button class="mood-btn" data-val="5" aria-label="Great">Great</button>
           </div>
           <div class="week-row" id="moodDots">
             <span class="dot" data-day="0" title="Mon">--</span>
@@ -239,7 +239,7 @@
       </section>
 
       <!-- Work -->
-      <section class="card" data-widget="work" aria-label="Work log" style="--accent: var(--c-work)">
+      <section class="card" data-widget="work" aria-label="Work log">
         <div class="card-head">
           <h2>Work</h2>
           <span class="badge" id="workBadge">--</span>
@@ -261,7 +261,7 @@
       </section>
 
       <!-- Email -->
-      <section class="card card-sm" data-widget="email" aria-label="Email summary" style="--accent: var(--c-email)">
+      <section class="card card-sm" data-widget="email" aria-label="Email summary">
         <div class="card-head">
           <h2>Email</h2>
           <span class="badge badge-warn" id="emailBadge">0</span>
@@ -277,7 +277,7 @@
       </section>
 
       <!-- Messages -->
-      <section class="card card-sm" data-widget="messages" aria-label="Messages summary" style="--accent: var(--c-messages)">
+      <section class="card card-sm" data-widget="messages" aria-label="Messages summary">
         <div class="card-head">
           <h2>Messages</h2>
           <span class="badge badge-warn" id="messagesBadge">0</span>
